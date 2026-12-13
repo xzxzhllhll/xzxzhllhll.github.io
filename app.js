@@ -44,7 +44,7 @@
   const newsList = items => `<div class="news-list">${items.map(n=>`<div class="news-entry"><time>${esc(n.date)}</time><p><a href="#${esc(n.target)}">${esc(n.text)}</a></p></div>`).join('')}</div>`;
   const about = () => `
     <h1>朱圣琦</h1><p class="subtitle">${esc(P.institution)} · ${P.research.map(esc).join(' / ')}</p>
-    <div class="bio"><aside class="profile"><a href="${P.photo}" target="_blank" rel="noopener" aria-label="查看朱圣琦的高清照片"><img src="assets/portrait.jpg" alt="朱圣琦的个人照片" width="420" height="588" fetchpriority="high"></a><div class="profile-caption"><p>${esc(P.name)}</p><p>模式识别与智能系统<span class="profile-divider"> · </span>硕士在读</p><p>${esc(P.institution)}</p></div></aside>
+    <div class="bio"><aside class="profile"><img src="${P.photo}" alt="朱圣琦的个人照片" width="221" height="310"><div class="profile-caption"><p>${esc(P.name)}</p><p>模式识别与智能系统<span class="profile-divider"> · </span>硕士在读</p><p>${esc(P.institution)}</p></div></aside>
     <p>我是<strong>中国科学院自动化研究所模式识别与智能系统专业</strong>的硕士研究生，本科毕业于<strong>中南大学自动化系</strong>。研究方向为<strong>具身智能、多模态学习与脑机接口</strong>，目前主要围绕多模态情感计算与神经信号解码开展工作，同时进行脑机接口采集与刺激系统设计，关注如何结合脑电、面部视频、语音及外周生理信号，建立兼顾神经信号结构、模态可靠性与时序信息的情绪识别模型。</p>
     <p>作为<strong>学生作者</strong>参与多篇情感计算与神经接口相关研究，${publicationSummary}代表性工作如下（完整列表见<a href="#publications">论文页面</a>）：</p>
     <ul class="bio-list">
