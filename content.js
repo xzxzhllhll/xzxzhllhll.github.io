@@ -52,9 +52,9 @@ window.PROFILE = {
   service:[
     {title:'生活委员、心理委员',date:'2024.09 – 2025.06',text:'在雁栖湖校区协助班长组织开展班级各项事务。'},
     {title:'生活委员',date:'2020.09 – 2024.06',text:'负责本科同学日常生活管理及班费收支汇总。'},
-    {title:'副班导',date:'2020.09 – 2024.06',text:'负责低年级学生日常及学习事务管理。'},
+    {title:'副班导',date:'2021 年',text:'负责低年级学生日常及学习事务管理。'},
     {title:'社会实践中心部长',date:'2021 年至 2024 年 6 月',text:'组织开展学院寒暑假社会实践及返校宣讲活动。'},
-    {title:'“三下乡”暑期优秀个人',date:'2020 年暑期',text:'作为团队队长组织开展暑期返乡宣讲工作。'}
+    {title:'“三下乡”暑期优秀个人',date:'2021 年暑期',text:'作为团队队长组织开展暑期返乡宣讲工作。'}
   ],
   news:[
     {date:'2026.12',year:'2026',text:'第一作者论文 ATSNet 发表于 Expert Systems with Applications（ESWA）。',target:'publications~paper-atsnet'},
