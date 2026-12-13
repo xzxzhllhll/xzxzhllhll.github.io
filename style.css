@@ -43,29 +43,4 @@
 
 @media (min-width:481px) and (max-width:720px){#emotion-research .project-visual.has-image span{font-size:.75rem;letter-spacing:0}}
 @media(max-width:480px){#emotion-research .project-visual.has-image{justify-self:center}}
-.bio .phd-line{margin-bottom:5px}
-.bio .contact-line{gap:8px 23px;margin:0 0 20px}
-.bio .contact-line a{min-height:32px;font-weight:500;white-space:nowrap}
 .profile>a{display:block}
-@media(max-width:720px){
-  .bio .contact-line{gap:4px 15px}
-  .bio .contact-line a{gap:5px}
-  .profile{margin-bottom:12px}
-}
-@media(max-width:540px){
-  .subtitle-gap{display:none}
-  .subtitle-topics{display:block}
-  .bio .profile{width:clamp(110px,32vw,148px);margin:3px 0 8px 15px}
-  .profile-caption{font-size:.74rem}
-  .bio .profile-caption p:nth-child(2),.bio .profile-caption p:nth-child(3){display:none}
-  .bio .profile-caption{padding-top:6px;text-align:center}
-  .bio .profile-caption p{text-align:center}
-  .bio .contact-line{gap:4px 18px;clear:both}
-  .bio .contact-line a{min-height:38px}
-  .bio p{line-height:1.8}
-}
-@media(max-width:364px){
-  .bio .contact-line{gap:3px 12px}
-  .bio .contact-line a{gap:4px;font-size:.83rem}
-  .bio .contact-line svg{width:16px;height:16px}
-}

@@ -43,27 +43,22 @@
   </li>`;
   const newsList = items => `<div class="news-list">${items.map(n=>`<div class="news-entry"><time>${esc(n.date)}</time><p><a href="#${esc(n.target)}">${esc(n.text)}</a></p></div>`).join('')}</div>`;
   const about = () => `
-    <h1>朱圣琦</h1><p class="subtitle">${esc(P.institution)}<span class="subtitle-gap"> · </span><span class="subtitle-topics">${P.research.map(esc).join(' / ')}</span></p>
+    <h1>朱圣琦</h1><p class="subtitle">${esc(P.institution)} · ${P.research.map(esc).join(' / ')}</p>
     <div class="bio"><aside class="profile"><a href="${P.photo}" target="_blank" rel="noopener" aria-label="查看朱圣琦的高清照片"><img src="assets/portrait.jpg" alt="朱圣琦的个人照片" width="420" height="588" fetchpriority="high"></a><div class="profile-caption"><p>${esc(P.name)}</p><p>模式识别与智能系统<span class="profile-divider"> · </span>硕士在读</p><p>${esc(P.institution)}</p></div></aside>
-    <p>我是<strong>中国科学院自动化研究所模式识别与智能系统专业</strong>的硕士研究生，本科毕业于<strong>中南大学自动化系</strong>。我的研究兴趣集中于<strong>具身智能、多模态学习与脑机接口</strong>。</p>
-    <p>目前，我正在研究如何将脑电信号接入<strong>视觉语言动作模型（VLA）π0.5</strong>。我将视觉诱发脑电与图像特征对齐，构建<a href="#cv~eeg-vla"><strong>连续意图向量</strong></a>，引导机械臂在任务指令不变的情况下，从四种水果中选出目标并放入篮中。</p>
-    <p class="phd-line">我<strong>正在积极寻找 2027 年秋季入学的博士机会</strong>。</p>
-    <div class="contact-line">
-      <a href="#projects~eeg-vla">${icon('network')}机械臂项目</a>
-      <a href="${P.cv}" target="_blank" rel="noopener">${icon('file')}简历（PDF）</a>
-      <a href="mailto:${P.email}">${icon('mail')}联系我</a>
-    </div>
-    <p>我参与发表了 <a href="#publications">5 篇论文</a>，其中 3 篇第一作者论文聚焦<a href="#projects~emotion-research"><strong>多模态情绪识别与脑电建模</strong></a>。</p>
+    <p>我是<strong>中国科学院自动化研究所模式识别与智能系统专业</strong>的硕士研究生，本科毕业于<strong>中南大学自动化系</strong>。研究方向为<strong>具身智能、多模态学习与脑机接口</strong>，目前主要围绕多模态情感计算与神经信号解码开展工作，同时进行脑机接口采集与刺激系统设计，关注如何结合脑电、面部视频、语音及外周生理信号，建立兼顾神经信号结构、模态可靠性与时序信息的情绪识别模型。此外，我正在探索如何将连续脑电意图向量接入视觉语言动作模型（VLA）π0.5，引导机械臂完成选物与抓放。</p>
+    <p>作为<strong>学生作者</strong>参与多篇情感计算与神经接口相关研究，${publicationSummary}代表性工作如下（完整列表见<a href="#publications">论文页面</a>）：</p>
     <ul class="bio-list">
-      <li><a href="#publications~paper-atsnet"><strong>ATSNet</strong></a> · <em>Expert Systems with Applications</em>（<a href="#publications~metrics">IF 9.4 · JCR Q1 · 中科院计算机科学 1 区 TOP</a>）通过门控局部时序查询保留短时情绪线索，并依据模态可靠性融合脑电、语音和面部视频。</li>
-      <li><a href="#publications~paper-tag-mamba"><strong>TAG-Mamba</strong></a> · <em>IEEE BioCAS 2026</em> 根据电极连接关系确定通道扫描顺序，将脑电网络的拓扑特征引入状态空间模型。</li>
-      <li><a href="#publications~paper-umra"><strong>UMRA</strong></a> · <em>IEEE BioCAS 2026</em> 根据预测不确定性和模态间的一致性，用强化学习逐样本选择脑电、面部视频或二者的组合。</li>
+      <li><a href="#publications~paper-tag-mamba"><strong>TAG-Mamba</strong></a> · <em>IEEE BioCAS 2026</em>（第一作者，已发表）：提出<strong>拓扑感知图状态空间模型</strong>，以电极节点度驱动图序列化，将持续同调提取的整体拓扑作为结构先验注入特征学习，结合线性复杂度状态空间建模与并行补偿路径，捕获脑电网络的长程依赖并保留结构信息。</li>
+      <li><a href="#publications~paper-umra"><strong>UMRA</strong></a> · <em>IEEE BioCAS 2026</em>（第一作者，已发表）：将脑电与面部视频融合建模为<strong>不确定性感知的模态路由问题</strong>。结合模态特征、预测不确定性与跨模态一致性，通过 PPO 在五种离散动作中选择单模态推理或不同权重的双模态融合，并采用“单模态预训练—跨模态对齐—策略学习”的三阶段训练流程。</li>
+      <li><a href="#publications~paper-atsnet"><strong>ATSNet</strong></a> · <em>Expert Systems with Applications</em>（<a href="#publications~metrics">IF 9.4 · JCR Q1 · 中科院计算机科学 1 区 TOP</a>；第一作者，已发表）：面向脑电、语音与面部视频的<strong>三模态情绪识别</strong>，提出自适应三模态协同网络。<strong>门控局部时序查询编码器（GLTQE）</strong>保留短时情绪线索，按需引入长程上下文。<strong>可靠性引导协同融合模块（RSF）</strong>估计每个样本中各模态的可靠性，据此调整训练时的模态采样和融合时的特征交互。</li>
     </ul>
-    <p id="patents">我还申请了<strong>两项发明专利</strong>，分别为“基于多模态生理信号的情绪识别方法及装置”（公开号 CN122796675A）和“基于拓扑感知图状态空间模型的脑电情绪识别方法及系统”（公开号 CN122478549A）。</p>
-    <p>在具身智能方向，我研究<a href="#projects~eeg-vla"><strong>连续脑电意图向量引导的机械臂抓放</strong></a>。在桌面布局与任务指令固定时，我根据脑电与四个候选物体的匹配分数，对视觉特征加权求和，得到 512 维意图向量。我正在设计轻量适配器，将该向量映射为 π0.5 的连续前缀，向动作策略传递选物信息。<a href="#projects~eeg-vla">观看仿真视频</a></p>
-    <p>在<a href="#projects~bidirectional-bci">可片上信号解码的双向脑机接口系统</a>项目中，我在 MCU 上实现神经脉冲检测与数据压缩，在 FPGA 上实现定点解码，并参与电路设计和无线回传调试。</p>
-    <p>本科期间，我作为第一负责人完成了三项国家级大学生创新训练项目。其中，<a href="#projects~rail-generator"><strong>货运列车轴端发电与测速装置</strong></a>获全国大学生交通运输科技大赛一等奖。另外两项分别为<a href="#projects~smart-wearable">智能防疫病房系统</a>和<a href="#projects~rail-laser">钢轨激光除锈防抖动系统</a>。</p>
-    </div>
+    <p id="patents">此外，已申请<strong>发明专利 2 项</strong>，分别为“基于多模态生理信号的情绪识别方法及装置”（公开号：CN122796675A）和“基于拓扑感知图状态空间模型的脑电情绪识别方法及系统”（公开号：CN122478549A）。</p>
+    <p>在具身智能方向，我正在研究<a href="#cv~eeg-vla"><strong>连续脑电意图向量引导的机械臂抓放</strong></a>。我将视觉诱发脑电与图像特征对齐，探索如何将连续意图向量接入视觉语言动作模型 π0.5，使机械臂在相同的桌面布局与任务指令下，根据脑电信号选择不同物体。<a href="#projects~eeg-vla">观看仿真视频</a></p>
+    <p>在脑机接口系统方面，我参与<a href="#projects~bidirectional-bci"><strong>可片上信号解码的双向脑机接口系统</strong></a>研发。系统采用 Intan 电生理芯片，支持<strong>8 通道采集与 8 通道可编程刺激</strong>。我在 MCU 端部署神经脉冲检测与数据压缩，在 FPGA 上实现定点 Kalman 滤波、LDA 与 SVM 等解码算法，并参与 PCB、无线充电模块与上位机设计，实现解码结果的无线回传与显示。</p>
+    <p>本科期间，作为<strong>第一负责人</strong>完成三项国家级大学生创新训练项目，涉及<a href="#projects~smart-wearable">智能防疫手戴设备</a>、<a href="#projects~rail-generator">货运列车轴端发电与测速装置</a>及<a href="#projects~rail-laser">钢轨激光除锈防抖动系统</a>，其中<strong>轴端发电与测速装置项目获全国大学生交通运输科技大赛国家级一等奖</strong>。通过这些项目，我积累了从传感器数据采集、信号处理和嵌入式算法部署到电路与控制系统设计的实践经验。详见<a href="#projects">项目页面</a>。</p>
+    <p>我关注如何打通感知、语言与行动的闭环——构建能够“看见、理解并在物理世界中行动”的机器人与神经接口。</p>
+    <p>我<strong>正在积极寻找 2027 年秋季入学的博士机会</strong>，可在此下载我的<a href="${P.cv}" target="_blank" rel="noopener">简历（PDF）</a>。</p>
+    <div class="contact-line"><a href="mailto:${P.email}">${icon('mail')}Email</a><a href="${P.cv}" target="_blank" rel="noopener">${icon('file')}Curriculum Vitae</a></div></div>
     <section class="section" aria-labelledby="about-news"><div class="section-heading"><h2 id="about-news"><a href="#news">news</a></h2><a href="#news">全部动态</a></div>${newsList(P.news.slice(0,4))}</section>
     <section class="section" aria-labelledby="selected-papers"><div class="section-heading"><h2 id="selected-papers"><a href="#publications">selected publications</a></h2><a href="#publications">全部论文</a></div><ul class="paper-list">${P.papers.filter(p=>p.selected).map(p=>paperCard({...p,abstract:null,summary:p.cvNote||p.summary})).join('')}</ul></section>
   `;
