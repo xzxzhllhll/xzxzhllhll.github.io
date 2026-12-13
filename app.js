@@ -45,7 +45,7 @@
   const about = () => `
     <h1>朱圣琦</h1><p class="subtitle">${esc(P.institution)} · ${P.research.map(esc).join(' / ')}</p>
     <div class="bio"><aside class="profile"><a href="${P.photo}" target="_blank" rel="noopener" aria-label="查看朱圣琦的高清照片"><img src="assets/portrait.jpg" alt="朱圣琦的个人照片" width="420" height="588" fetchpriority="high"></a><div class="profile-caption"><p>${esc(P.name)}</p><p>模式识别与智能系统<span class="profile-divider"> · </span>硕士在读</p><p>${esc(P.institution)}</p></div></aside>
-    <p>我是<strong>中国科学院自动化研究所模式识别与智能系统专业</strong>的硕士研究生，本科毕业于<strong>中南大学自动化系</strong>。研究方向为<strong>具身智能、多模态学习与脑机接口</strong>，目前主要围绕多模态情感计算与神经信号解码开展工作，同时进行脑机接口采集与刺激系统设计，关注如何结合脑电、面部视频、语音及外周生理信号，建立兼顾神经信号结构、模态可靠性与时序信息的情绪识别模型。此外，我正在探索如何将连续脑电意图向量接入视觉语言动作模型（VLA）π0.5，引导机械臂完成选物与抓放。</p>
+    <p>我是<strong>中国科学院自动化研究所模式识别与智能系统专业</strong>的硕士研究生，本科毕业于<strong>中南大学自动化系</strong>。研究方向为<strong>具身智能、多模态学习与脑机接口</strong>，目前主要围绕多模态情感计算与神经信号解码开展工作，同时进行脑机接口采集与刺激系统设计，关注如何结合脑电、面部视频、语音及外周生理信号，建立兼顾神经信号结构、模态可靠性与时序信息的情绪识别模型。</p>
     <p>作为<strong>学生作者</strong>参与多篇情感计算与神经接口相关研究，${publicationSummary}代表性工作如下（完整列表见<a href="#publications">论文页面</a>）：</p>
     <ul class="bio-list">
       <li><a href="#publications~paper-tag-mamba"><strong>TAG-Mamba</strong></a> · <em>IEEE BioCAS 2026</em>（第一作者，已发表）：提出<strong>拓扑感知图状态空间模型</strong>，以电极节点度驱动图序列化，将持续同调提取的整体拓扑作为结构先验注入特征学习，结合线性复杂度状态空间建模与并行补偿路径，捕获脑电网络的长程依赖并保留结构信息。</li>
