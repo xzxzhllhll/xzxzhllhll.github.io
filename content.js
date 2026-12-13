@@ -9,9 +9,9 @@ window.PROFILE = {
   phone: '13047219526', institution: '中国科学院自动化研究所',
   degree: '模式识别与智能系统 · 硕士研究生',
   research: ['具身智能', '多模态学习', '脑机接口'],
-  cv: 'assets/Shengqi_Zhu_CV.pdf?v=a3d45b9230', photo: 'assets/profile.jpg',
+  cv: 'assets/Shengqi_Zhu_CV.pdf?v=7886d433b5', photo: 'assets/profile.jpg',
   skills: [
-    ['Embodied AI / VLA','π0.5、OpenVLA-OFT、GR00T、LeRobot、PPO。以双视角图像和机械臂状态为输入，对 π0.5 动作专家进行监督微调（SFT），完成动作空间适配与抓放策略闭环评测。'],
+    ['Embodied AI / VLA','π0.5、OpenVLA-OFT、GR00T、LeRobot。以双视角图像和机械臂状态为输入，监督微调 π0.5 动作专家，完成动作空间适配与抓放评测。在 UMRA 中使用 PPO 学习模态选择策略。'],
     ['Robotics / Simulation','MuJoCo、robosuite、LIBERO。搭建 Franka Panda 多物体抓放仿真场景，利用 RGB-D 图像定位目标，采集并回放示范轨迹。'],
     ['Inference / Deployment','Python、C语言、MATLAB、Linux、PyTorch、OpenCV、InternViT、CLIP、CUDA Graphs、vLLM、FastAPI。具备多 GPU 实验调度与批量推理经验，在 STM32 上部署轻量模型，在 FPGA 上实现神经信号定点解码。'],
     ['英语','CET-6 449，CET-4 461。']
@@ -25,7 +25,7 @@ window.PROFILE = {
     {id:'tag-mamba',short:'TAG-Mamba',year:'2026',venue:'IEEE Biomedical Circuits and Systems Conference (BioCAS)',badge:'BioCAS',status:'第一作者',type:'inproceedings',title:'TAG-Mamba: A Topology-Aware Graph State Space Model for EEG-Based Emotion Recognition',authors:['Shengqi Zhu','Shuo Zhang','Zhiwei Zhang','Jingna Mao'],image:'assets/tag-mamba.svg',summary:'从脑电电极的空间关系出发，以电极节点度确定序列输入顺序，并将持续同调提取的整体拓扑加入电极特征，使状态空间模型在处理序列时利用电极图的结构信息。',selected:true},
     {id:'umra',short:'UMRA',year:'2026',venue:'IEEE Biomedical Circuits and Systems Conference (BioCAS)',badge:'BioCAS',status:'第一作者',type:'inproceedings',title:'UMRA: An Uncertainty-Aware Modality Routing Agent via Deep Reinforcement Learning for Robust EEG-Facial Emotion Recognition',authors:['Shengqi Zhu','Shuo Zhang','Zhiwei Zhang','Jingna Mao'],image:'assets/umra.svg',summary:'针对脑电与面部视频的可靠程度随样本变化的问题，以两路预测的不确定性和特征一致性为依据，通过深度强化学习为每个样本选择单路识别或双路融合。',selected:true},
     {id:'lightweight',short:'Lightweight MER',year:'2026',venue:'IEEE Biomedical Circuits and Systems Conference (BioCAS)',badge:'BioCAS',status:'第二作者',type:'inproceedings',title:'A Lightweight Multimodal Emotion Recognition Network with Time-Window-Based Voting and Bio-Inspired Decision-Making',authors:['Shuo Zhang','Shengqi Zhu','Zhiwei Zhang','Jingna Mao'],image:'assets/multimodal.svg',summary:'研究轻量化多模态情绪识别网络，结合时间窗投票与生物启发式决策机制。'},
-    {id:'wireless-review',short:'Wireless Neural Implants',year:'2024',venue:'Neuroelectronics, 1(1): 1–2',badge:'Review',status:'共同第一作者',type:'article',title:'A review of wireless intra-body communication for neural implants',authors:['Chuer Lin','Shengqi Zhu','Cheng Han','Shan Yu','Zhiwei Zhang','Jingna Mao'],image:'assets/neural.svg',summary:'围绕神经植入物的无线体内通信开展综述研究。',equal:true,selected:true}
+    {id:'wireless-review',short:'Wireless Neural Implants',year:'2024',venue:'Neuroelectronics, 1(1): 0002',badge:'Review',status:'共同第一作者',type:'article',title:'A review of wireless intra-body communication for neural implants',authors:['Chuer Lin','Shengqi Zhu','Cheng Han','Shan Yu','Zhiwei Zhang','Jingna Mao'],image:'assets/neural.svg',summary:'围绕神经植入物的无线体内通信开展综述研究。',equal:true,selected:false}
   ],
   projects:[
     {id:'emotion-research',category:'研究生',title:'基于多模态生理信号的情绪识别算法研究',date:'2025.09—2026.11',role:'算法研究',visual:'脑电 · 面部视频 · 语音',icon:'network',summary:'从脑电电极的空间关系入手，研究面部视频和语音如何补充脑电提供的情绪线索，围绕拓扑建模、不确定性路由与时序融合开展工作。',cvWork:emotionResearchWork,work:emotionResearchWork.map(([,body])=>body),tags:['EEG','Mamba','多模态融合','强化学习']},
@@ -41,10 +41,10 @@ window.PROFILE = {
     ['2024.03','中南大学 2023–2024 学年院级“三好学生”'],
     ['2023.05','“创响中国”中南大学站暨 2022 年大学生创新创业年会 · 一等奖'],
     ['2022.09','中南大学第八届“互联网+”大学生创新创业大赛 · 校级一等奖（高教主赛道）','rail-generator-internet-plus-first'],
+    ['2022.08','第五届全国大学生嵌入式芯片与系统设计竞赛（应用赛道） · 中部赛区三等奖','smart-wearable-regional-third'],
     ['2022.07','第六届（2022）全国大学生集成电路创新创业大赛 · 华中赛区三等奖','ic-design-regional-third'],
     ['2022.07','“华展物流杯”第十七届全国大学生交通运输科技大赛 · 国家级一等奖','rail-generator-national-first'],
     ['2022.02','2021 年第五届中南大学智能互联创新大赛 · 校级一等奖','smart-home-campus-first'],
-    ['2022.08','第五届全国大学生嵌入式芯片与系统设计竞赛（应用赛道） · 中部赛区三等奖','smart-wearable-regional-third'],
     ['2022','中南大学第十五届交通运输科技大赛 · 校级二等奖','rail-generator-campus-second'],
     ['2021.03','中南大学 2020 年暑期“三下乡”社会实践活动 · 优秀个人','social-practice-outstanding'],
     ['2021','中南大学第十四届交通运输科技大赛 · 校级二等奖','rail-laser-campus-second']
@@ -53,12 +53,12 @@ window.PROFILE = {
     {title:'生活委员、心理委员',date:'2024.09 – 2025.06',text:'在雁栖湖校区协助班长组织开展班级各项事务。'},
     {title:'生活委员',date:'2020.09 – 2024.06',text:'负责本科同学日常生活管理及班费收支汇总。'},
     {title:'副班导',date:'2020.09 – 2024.06',text:'负责低年级学生日常及学习事务管理。'},
-    {title:'社会实践中心部长',date:'2019.09 – 2023.06',text:'组织开展学院寒暑假社会实践及返校宣讲活动。'},
-    {title:'“三下乡”暑期优秀个人',date:'2020.07 – 2020.09',text:'作为团队队长组织开展暑期返乡宣讲工作。'}
+    {title:'社会实践中心部长',date:'2021 年至 2024 年 6 月',text:'组织开展学院寒暑假社会实践及返校宣讲活动。'},
+    {title:'“三下乡”暑期优秀个人',date:'2020 年暑期',text:'作为团队队长组织开展暑期返乡宣讲工作。'}
   ],
   news:[
     {date:'2026.12',year:'2026',text:'第一作者论文 ATSNet 发表于 Expert Systems with Applications（ESWA）。',target:'publications~paper-atsnet'},
-    {date:'2026.08',year:'2026',text:'TAG-Mamba、UMRA 及轻量化多模态情绪识别工作发表于 IEEE BioCAS 2026。',target:'publications'},
+    {date:'2026.10',year:'2026',text:'TAG-Mamba、UMRA 和轻量化多模态情绪识别三篇论文入选 IEEE BioCAS 2026 海报交流。',target:'publications'},
     {date:'2026.06',year:'2026',text:'获中国科学院大学 2025–2026 学年“优秀学生干部”称号。',target:'cv~honors'},
     {date:'2025.04',year:'2025',text:'获中国科学院大学人工智能学院“三好学生”称号。',target:'cv~honors'},
     {date:'2024.09',year:'2024',text:'进入中国科学院自动化研究所，攻读模式识别与智能系统专业硕士学位。',target:'cv~education'},
