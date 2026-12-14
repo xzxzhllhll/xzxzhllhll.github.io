@@ -9,7 +9,7 @@ window.PROFILE = {
   phone: '13047219526', institution: '中国科学院自动化研究所',
   degree: '模式识别与智能系统 · 硕士研究生',
   research: ['具身智能', '多模态学习', '脑机接口'],
-  cv: 'assets/Shengqi_Zhu_CV.pdf?v=7886d433b5', photo: 'assets/profile.jpg',
+  cv: 'assets/Shengqi_Zhu_CV.pdf?v=2ba6dfa0e8', photo: 'assets/profile.jpg',
   skills: [
     ['Embodied AI / VLA','π0.5、OpenVLA-OFT、GR00T、LeRobot。以双视角图像和机械臂状态为输入，监督微调 π0.5 动作专家，完成动作空间适配与抓放评测。在 UMRA 中使用 PPO 学习模态选择策略。'],
     ['Robotics / Simulation','MuJoCo、robosuite、LIBERO。搭建 Franka Panda 多物体抓放仿真场景，利用 RGB-D 图像定位目标，采集并回放示范轨迹。'],
