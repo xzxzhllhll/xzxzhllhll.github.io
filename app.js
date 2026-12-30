@@ -30,14 +30,14 @@
       ['title',p.title],
       ['author',p.authors.map(a=>a.split(' ').slice(-1)+', '+a.split(' ').slice(0,-1).join(' ')).join(' and ')],
       [venue,p.journal||p.venue],['year',p.year],['volume',p.volume],['number',p.issue],
-      ['eid',p.articleNumber],['doi',p.doi?.replace('https://doi.org/','')],['note',p.note]
+      ['pages',p.pages],['eid',p.articleNumber],['doi',p.doi?.replace('https://doi.org/','')],['note',p.note]
     ];
     return `@${p.type}{${key},\n${fields.filter(([,value])=>value).map(([k,v])=>`  ${k} = {${v}}`).join(',\n')}\n}`;
   };
   const paperCard = p => `<li class="paper" id="paper-${p.id}">
     <div class="paper-thumb"><span class="venue-badge">${esc(p.badge)}</span><a href="${p.image}" target="_blank" rel="noopener" aria-label="查看 ${esc(p.short)} 配图"><img src="${p.image}" alt="${esc(p.imageAlt||`${p.short} 研究主题示意`)}" loading="lazy"></a></div>
     <div class="paper-body"><h3 class="paper-title">${esc(p.title)}</h3><p class="paper-authors">${authors(p)}</p><p class="paper-venue"><em>${esc(p.venue)}</em>. ${p.metrics?`<span class="paper-metrics">${esc(p.metrics)}.</span> `:''}${esc(p.status)}${p.manuscript?` · Manuscript ${esc(p.manuscript)}`:''}. ${['lightweight','wireless-review'].includes(p.id)?'':`Framework: <strong>${esc(p.short)}</strong>, `}${p.year}.${p.equal?'<br><span class="muted">* 共同第一作者</span>':''}</p>
-    <div class="paper-buttons"><button class="small-button" data-panel="summary-${p.id}" aria-controls="summary-${p.id}" aria-expanded="false">${p.abstract?'Abs':'简介'}</button>${p.doi?`<a class="small-button" href="${p.doi}" target="_blank" rel="noopener">DOI</a>`:''}<button class="small-button" data-panel="bib-${p.id}" aria-controls="bib-${p.id}" aria-expanded="false">Bib</button>${p.html?`<a class="small-button" href="${p.html}" target="_blank" rel="noopener">HTML</a>`:''}${p.pdf?`<a class="small-button" href="${p.pdf}" target="_blank" rel="noopener">${esc(p.pdfLabel||'PDF')}</a>`:''}</div></div>
+    <div class="paper-buttons"><button class="small-button" data-panel="summary-${p.id}" aria-controls="summary-${p.id}" aria-expanded="false">${p.abstract?'Abs':'简介'}</button>${p.doi?`<a class="small-button" href="${p.doi}" target="_blank" rel="noopener" title="${esc(p.doi.replace('https://doi.org/',''))}">DOI</a>`:''}<button class="small-button" data-panel="bib-${p.id}" aria-controls="bib-${p.id}" aria-expanded="false">Bib</button>${p.html?`<a class="small-button" href="${p.html}" target="_blank" rel="noopener">HTML</a>`:''}${p.pdf?`<a class="small-button" href="${p.pdf}" target="_blank" rel="noopener">${esc(p.pdfLabel||'PDF')}</a>`:''}</div></div>
     <div class="paper-panel" id="summary-${p.id}" hidden>${p.abstract?`<p class="abstract-text" lang="en">${esc(p.abstract)}</p><p class="abstract-zh">${esc(p.summary)}</p>`:`<p>${esc(p.summary)}</p>`}</div>
     <div class="paper-panel" id="bib-${p.id}" hidden><pre>${esc(bibtex(p))}</pre><button class="small-button" data-copy="${p.id}">复制 BibTeX</button><span class="copy-status" aria-live="polite"></span></div>
   </li>`;
@@ -45,15 +45,16 @@
   const about = () => `
     <h1>朱圣琦</h1><p class="subtitle">${esc(P.institution)} · ${P.research.map(esc).join(' / ')}</p>
     <div class="bio"><aside class="profile"><img src="${P.photo}" alt="朱圣琦的个人照片" width="221" height="310"><div class="profile-caption"><p>${esc(P.name)}</p><p>模式识别与智能系统<span class="profile-divider"> · </span>硕士在读</p><p>${esc(P.institution)}</p></div></aside>
-    <p>我是<strong>中国科学院自动化研究所模式识别与智能系统专业</strong>的硕士研究生，本科毕业于<strong>中南大学自动化系</strong>。研究方向为<strong>具身智能、多模态学习与脑机接口</strong>。目前，我主要研究如何将人类神经信号引入机器人决策与控制，探索将连续脑电意图向量接入视觉语言动作模型（VLA）π0.5，引导机械臂完成选物与抓放。我也围绕多模态情感计算与神经信号解码开展工作，同时进行脑机接口采集与刺激系统设计，关注如何结合脑电、面部视频、语音及外周生理信号，建立兼顾神经信号结构、模态可靠性与时序信息的情绪识别模型。</p>
+    <p>我是<strong>中国科学院自动化研究所模式识别与智能系统专业</strong>的硕士研究生，本科毕业于<strong>中南大学自动化系</strong>。研究方向为<strong>具身智能、多模态学习与脑机接口</strong>。我研究如何根据人看到物体时产生的脑电信号，让机械臂从杂乱的桌面上选出这个物体。</p>
+    <p>在<a href="#projects~eeg-vla"><strong>脑电引导的机械臂选物与抓放</strong></a>项目中，我将 63 导脑电与三种视觉基础模型的表征对齐，通过留一被试测试（LOSO）研究模型对新用户的泛化。我用 <strong>Fast-RUA-4B</strong> 选择目标并调用抓放工具，微调 <strong>π0.5</strong> 动作专家完成水平搬运，再用 MuJoCo 多视角仿真区分遮挡、误选与放置失败。<a href="#projects~eeg-vla">查看实验与回放</a></p>
+    <p>我也研究多模态情绪识别，结合脑电、面部视频、语音和外周生理信号，分析不同模态的可靠性与时序信息。</p>
     <p>作为<strong>学生作者</strong>参与多篇情感计算与神经接口相关研究，${publicationSummary}代表性工作如下（完整列表见<a href="#publications">论文页面</a>）：</p>
     <ul class="bio-list">
-      <li><a href="#publications~paper-tag-mamba"><strong>TAG-Mamba</strong></a> · <em>IEEE BioCAS 2026</em>（第一作者，已发表）：提出<strong>拓扑感知图状态空间模型</strong>，以电极节点度驱动图序列化，将持续同调提取的整体拓扑作为结构先验注入特征学习，结合线性复杂度状态空间建模与并行补偿路径，捕获脑电网络的长程依赖并保留结构信息。</li>
-      <li><a href="#publications~paper-umra"><strong>UMRA</strong></a> · <em>IEEE BioCAS 2026</em>（第一作者，已发表）：将脑电与面部视频融合建模为<strong>不确定性感知的模态路由问题</strong>。结合模态特征、预测不确定性与跨模态一致性，通过 PPO 在五种离散动作中选择单模态推理或不同权重的双模态融合，并采用“单模态预训练—跨模态对齐—策略学习”的三阶段训练流程。</li>
-      <li><a href="#publications~paper-atsnet"><strong>ATSNet</strong></a> · <em>Expert Systems with Applications</em>（<a href="#publications~metrics">IF 9.4 · JCR Q1 · 中科院计算机科学 1 区 TOP</a>；第一作者，已发表）：面向脑电、语音与面部视频的<strong>三模态情绪识别</strong>，提出自适应三模态协同网络。<strong>门控局部时序查询编码器（GLTQE）</strong>保留短时情绪线索，按需引入长程上下文。<strong>可靠性引导协同融合模块（RSF）</strong>估计每个样本中各模态的可靠性，据此调整训练时的模态采样和融合时的特征交互。</li>
+      <li><a href="#publications~paper-tag-mamba"><strong>TAG-Mamba</strong></a> · <em>IEEE BioCAS 2026</em>（第一作者）：提出<strong>拓扑感知图状态空间模型</strong>，以电极节点度驱动图序列化，将持续同调提取的整体拓扑作为结构先验注入特征学习，结合线性复杂度状态空间建模与并行补偿路径，捕获脑电网络的长程依赖并保留结构信息。</li>
+      <li><a href="#publications~paper-umra"><strong>UMRA</strong></a> · <em>IEEE BioCAS 2026</em>（第一作者）：将脑电与面部视频融合建模为<strong>不确定性感知的模态路由问题</strong>。结合模态特征、预测不确定性与跨模态一致性，通过 PPO 在五种离散动作中选择单模态推理或不同权重的双模态融合，并采用“单模态预训练—跨模态对齐—策略学习”的三阶段训练流程。</li>
+      <li><a href="#publications~paper-atsnet"><strong>ATSNet</strong></a> · <em>Expert Systems with Applications</em>（<a href="#publications~metrics">IF 9.4 · JCR Q1 · 中科院计算机科学 1 区 TOP</a>；第一作者）：面向脑电、语音与面部视频的<strong>三模态情绪识别</strong>，提出自适应三模态协同网络。<strong>门控局部时序查询编码器（GLTQE）</strong>保留短时情绪线索，按需引入长程上下文。<strong>可靠性引导协同融合模块（RSF）</strong>估计每个样本中各模态的可靠性，据此调整训练时的模态采样和融合时的特征交互。</li>
     </ul>
     <p id="patents">此外，已申请<strong>发明专利 2 项</strong>，分别为“基于多模态生理信号的情绪识别方法及装置”（公开号：CN122796675A）和“基于拓扑感知图状态空间模型的脑电情绪识别方法及系统”（公开号：CN122478549A）。</p>
-    <p>在具身智能方向，我正在研究<a href="#cv~eeg-vla"><strong>连续脑电意图向量引导的机械臂抓放</strong></a>。我将视觉诱发脑电与图像特征对齐，探索如何将连续意图向量接入视觉语言动作模型 π0.5，使机械臂在相同的桌面布局与任务指令下，根据脑电信号选择不同物体。<a href="#projects~eeg-vla">观看仿真视频</a></p>
     <p>在脑机接口系统方面，我参与<a href="#projects~bidirectional-bci"><strong>可片上信号解码的双向脑机接口系统</strong></a>研发。系统采用 Intan 电生理芯片，支持<strong>8 通道采集与 8 通道可编程刺激</strong>。我在 MCU 端部署神经脉冲检测与数据压缩，在 FPGA 上实现定点 Kalman 滤波、LDA 与 SVM 等解码算法，并参与 PCB、无线充电模块与上位机设计，实现解码结果的无线回传与显示。</p>
     <p>本科期间，作为<strong>第一负责人</strong>完成三项国家级大学生创新训练项目，涉及<a href="#projects~smart-wearable">智能防疫手戴设备</a>、<a href="#projects~rail-generator">货运列车轴端发电与测速装置</a>及<a href="#projects~rail-laser">钢轨激光除锈防抖动系统</a>，其中<strong>轴端发电与测速装置项目获全国大学生交通运输科技大赛国家级一等奖</strong>。通过这些项目，我积累了从传感器数据采集、信号处理和嵌入式算法部署到电路与控制系统设计的实践经验。详见<a href="#projects">项目页面</a>。</p>
     <p>我关注如何打通感知、语言与行动的闭环——构建能够“看见、理解并在物理世界中行动”的机器人与神经接口。</p>
@@ -69,13 +70,23 @@
     const award = (P.awards||[]).find(a=>a.id===awardId);
     return `<li class="honor-entry"><time>${esc(date)}</time><div><span>${esc(title)}</span>${award?`<div class="honor-evidence">${award.projectTitle?`<span>${esc(award.projectTitle)}</span>`:''}<a href="${award.certificate}" target="_blank" rel="noopener">查看奖状</a>${award.projectId?`<a href="#projects~${award.projectId}">对应项目</a>`:''}</div>`:''}</div></li>`;
   };
-  const pairedEvaluation = data => `<div class="paired-eval">
+  const resultsTable = ({title,columns,rows,highlight=[]}) => `
+    <table aria-label="${esc(title)}">
+      <thead><tr>${columns.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([name,...values],i)=>`<tr${highlight.includes(i)?' class="result-focus"':''}><th scope="row">${esc(name)}</th>${values.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>`;
+  const evaluation = data => `<section class="paired-eval">
     <h4>${esc(data.title)}</h4><p>${esc(data.protocol)}</p>
-    <table aria-label="${esc(data.title)}">
-      <thead><tr>${data.columns.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
-      <tbody>${data.rows.map(([name,...values])=>`<tr><th scope="row">${esc(name)}</th>${values.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table><p>${esc(data.finding)}</p>
-  </div>`;
+    ${data.intro?`<p>${esc(data.intro)}</p>`:''}
+    ${resultsTable(data)}
+    ${data.notes.map(t=>`<p>${esc(t)}</p>`).join('')}
+    ${data.comparisons?`<p class="eval-caption">Fast-RUA 稳定放置率的增量（百分点，方括号为布局配对 95% 区间）</p>
+      ${resultsTable({title:'稳定放置率增量',columns:['提示','相对 Geom','相对 π0.5 混合'],rows:data.comparisons})}`:''}
+    ${data.figures?data.figures.map(([src,title,caption])=>`<figure class="eval-replay">
+      <a href="${esc(src)}" target="_blank" rel="noopener"><img width="1430" height="746" loading="lazy" src="${esc(src)}" alt="${esc(caption)}"></a>
+      <figcaption><strong>${esc(title)}</strong>　${esc(caption)} <a href="${esc(src)}" target="_blank" rel="noopener">查看原图</a></figcaption>
+    </figure>`).join(''):''}
+  </section>`;
   const projectEntry = p => `<article class="project-entry" id="${p.id}" data-category="${p.category}">
     <div class="project-visual${p.image?' has-image':''}">${p.image?`<a href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="${esc(p.imageCaption)}" loading="lazy"></a><span>${esc(p.imageCaption)}</span>`:`${icon(p.icon)}<span>${p.visual}</span>`}</div>
     <div><h3>${p.title}</h3><div class="entry-meta">${[p.date,p.role].filter(Boolean).map(esc).join(' · ')}</div><p>${esc(p.summary)}</p>
@@ -91,7 +102,7 @@
     ${p.overview?`<h4>项目方案</h4><p>${esc(p.overview)}</p><h4>${esc(p.workHeading||'本人承担工作')}</h4>`:''}
     <ul>${p.work.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
     ${p.outcomes?`<h4>${esc(p.outcomesLabel||'原型与验证')}</h4><ul>${p.outcomes.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}
-    ${p.pairedEval?pairedEvaluation(p.pairedEval):''}
+    ${(p.evaluations||[]).map(evaluation).join('')}
     ${p.awards?awardGallery(p.awards):''}
     ${p.nextSteps?`<h4>后续拓展</h4><ul>${p.nextSteps.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
     ${p.gallery?`<h4>项目图示与结果</h4><div class="project-gallery">${p.gallery.map(i=>`<figure><a href="${i.src}" target="_blank" rel="noopener" aria-label="查看${esc(i.caption)}原图"><img src="${i.src}" alt="${esc(i.caption)}" loading="lazy"></a><figcaption>${esc(i.caption)}</figcaption></figure>`).join('')}</div>`:''}
@@ -194,7 +205,7 @@
   const searchIndex=[
     {type:'专利',title:'发明专利',text:'多模态生理信号 情绪识别 拓扑感知图状态空间模型 脑电 CN122796675A CN122478549A',meta:'2 项申请',href:'about~patents'},
     ...P.papers.map(p=>({type:'论文',title:p.title,text:`${p.short} ${p.summary} ${p.venue}`,meta:`${p.year} · ${p.status}`,href:`publications~paper-${p.id}`})),
-    ...P.projects.map(p=>({type:'项目',title:p.title,text:[p.summary,p.overview,...p.work,...(p.cvWork||[]).flat(),...(p.outcomes||[]),p.pairedEval?.finding,...p.tags].filter(Boolean).join(' '),meta:p.role,href:`projects~${p.id}`})),
+    ...P.projects.map(p=>({type:'项目',title:p.title,text:[p.summary,p.overview,...p.work,...(p.cvWork||[]).flat(),...(p.outcomes||[]),...(p.evaluations||[]).flatMap(e=>[e.title,e.protocol,e.intro,...e.notes,...e.rows.flat()]),...p.tags].filter(Boolean).join(' '),meta:p.role,href:`projects~${p.id}`})),
     ...P.skills.map(([title,text])=>({type:'技术能力',title,text,meta:'简历',href:'cv~skills'})),
     ...P.education.map(e=>({type:'教育背景',title:e.school,text:e.degree+' '+e.courses,meta:e.date,href:'cv~education'})),
     ...P.honors.map(([date,title])=>({type:'荣誉',title,text:title,meta:date,href:'cv~honors'}))

@@ -24,12 +24,21 @@
 .cv-demo{display:inline-block;font-size:.8rem;font-weight:400;margin-left:.35rem;background:var(--accent-soft);padding:.12rem .42rem;border-radius:3px}
 .cv-entry li strong{font-weight:600}
 @media(max-width:480px){.cv-entry-head:has(.cv-demo){display:flex;gap:8px}.cv-entry-head .cv-demo{margin:5px 0 0}}
+.paired-eval{margin:26px 0 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.project-entry .paired-eval h4{font-size:1.06rem;line-height:1.5;margin:19px 0 10px}
+.paired-eval p{margin:9px 0;line-height:1.8}
+.paired-eval .result-focus{background:var(--accent-soft);font-weight:600}
+.paired-eval .result-focus th{font-weight:600}
+.paired-eval .eval-caption,.eval-replay figcaption{font-size:.86rem;color:var(--muted);line-height:1.65}
+.eval-replay{margin:20px 0 0}
+.eval-replay img{display:block;width:100%;height:auto;border-radius:5px;border:1px solid var(--line)}
+.eval-replay figcaption{margin-top:7px}
 .paired-eval table{width:100%;border-collapse:collapse;margin:12px 0 14px;font-size:.9rem;font-variant-numeric:tabular-nums}
 .paired-eval th,.paired-eval td{border-bottom:1px solid var(--line);text-align:center;padding:7px 6px;line-height:1.55}
 .paired-eval th:first-child{text-align:left}
 .paired-eval tbody th{font-weight:400}
 .paired-eval thead{background:var(--soft)}
-@media(max-width:540px){.paired-eval table{font-size:.8rem;table-layout:fixed}.paired-eval th,.paired-eval td{padding:7px 3px}.paired-eval th:first-child{width:37%}}
+@media(max-width:540px){.paired-eval table{font-size:.8rem;table-layout:fixed}.paired-eval th,.paired-eval td{padding:7px 3px}.paired-eval th:first-child{width:35%}.paired-eval table:has(th:nth-child(3):last-child) th:first-child{width:29%}.paired-eval td{overflow-wrap:normal}.paired-eval th{word-break:normal;overflow-wrap:normal}.paired-eval h4{white-space:normal}}
 @media(max-width:480px){.project-entry:has(.project-video) .project-visual{justify-self:center}}
 @media print{.project-video{display:none}}
 .project-gallery figure:only-child{grid-column:1/-1}.project-gallery figure:only-child img{height:auto;max-height:360px}
@@ -43,3 +52,5 @@
 
 @media (min-width:481px) and (max-width:720px){#emotion-research .project-visual.has-image span{font-size:.75rem;letter-spacing:0}}
 @media(max-width:480px){#emotion-research .project-visual.has-image{justify-self:center}}
+
+@media(max-width:540px){.paired-eval th:first-child{width:34%}.paired-eval td{font-variant-numeric:tabular-nums}.paired-eval .eval-replay img{height:auto}}

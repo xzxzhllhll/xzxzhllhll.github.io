@@ -9,11 +9,11 @@ window.PROFILE = {
   phone: '13047219526', institution: '中国科学院自动化研究所',
   degree: '模式识别与智能系统 · 硕士研究生',
   research: ['具身智能', '多模态学习', '脑机接口'],
-  cv: 'assets/Shengqi_Zhu_CV.pdf?v=834d252c9a', photo: 'assets/profile.jpg',
+  cv: 'assets/Shengqi_Zhu_CV.pdf?v=cdfe5cfaa2', photo: 'assets/profile.jpg',
   skills: [
-    ['Embodied AI / VLA','π0.5、OpenVLA-OFT、GR00T、LeRobot。以双视角图像和机械臂状态为输入，监督微调 π0.5 动作专家，完成动作空间适配与抓放评测。在 UMRA 中使用 PPO 学习模态选择策略。'],
+    ['Embodied AI / VLA','π0.5、Fast-RUA、OpenVLA-OFT、GR00T、LeRobot。微调动作专家，接入视觉选物工具调用，评估双视角抓放策略。在 UMRA 中使用 PPO 学习模态选择策略。'],
     ['Robotics / Simulation','MuJoCo、robosuite、LIBERO。搭建 Franka Panda 多物体抓放仿真场景，利用 RGB-D 图像定位目标，采集并回放示范轨迹。'],
-    ['Inference / Deployment','Python、C语言、MATLAB、Linux、PyTorch、OpenCV、InternViT、CLIP、CUDA Graphs、vLLM、FastAPI。具备多 GPU 实验调度与批量推理经验，在 STM32 上部署轻量模型，在 FPGA 上实现神经信号定点解码。'],
+    ['Inference / Deployment','Python、C 语言、MATLAB、Linux、PyTorch、OpenCV、InternViT、SigLIP 2、DINOv2、CLIP、CUDA Graphs、vLLM、FastAPI。多 GPU 调度与批量推理、STM32 轻量模型部署、FPGA 神经信号定点解码。'],
     ['英语','CET-6 449，CET-4 461。']
   ],
   education: [
@@ -21,7 +21,7 @@ window.PROFILE = {
     {school:'中南大学',degree:'自动化 | 轨道交通信号与技术 | 工学学士',date:'2020.09 – 2024.06',gpa:'3.86 / 4.0',courses:'自动控制原理、信号与系统、测试信号与技术、线性代数、数字信号处理、软件工程'}
   ],
   papers: [
-    {id:'atsnet',short:'ATSNet',cvNote:'提出三模态情绪识别网络 ATSNet，以门控局部时序查询捕捉情绪线索，按模态可靠性融合脑电、语音与面部视频特征。',year:'2026',venue:'Expert Systems with Applications',badge:'ESWA',status:'第一作者，已发表',type:'article',title:'ATSNet: A reliability-guided fusion network with local temporal querying for multimodal emotion recognition',authors:['Shengqi Zhu','Shuo Zhang','Jingna Mao','Zhiwei Zhang'],image:'assets/atsnet.svg',summary:'面向脑电、面部视频与语音的多模态情绪识别，实现局部时序查询与可靠性引导的融合模块。使用各模态的局部特征选取相关时序上下文，并根据三路信号的可靠程度调整两两交互的权重。',selected:true},
+    {id:'atsnet',short:'ATSNet',cvNote:'提出三模态情绪识别网络 ATSNet，以门控局部时序查询捕捉情绪线索，按模态可靠性融合脑电、语音与面部视频特征。',year:'2026',venue:'Expert Systems with Applications',badge:'ESWA',status:'第一作者',type:'article',title:'ATSNet: A reliability-guided fusion network with local temporal querying for multimodal emotion recognition',authors:['Shengqi Zhu','Shuo Zhang','Jingna Mao','Zhiwei Zhang'],image:'assets/atsnet.svg',summary:'面向脑电、面部视频与语音的多模态情绪识别，实现局部时序查询与可靠性引导的融合模块。使用各模态的局部特征选取相关时序上下文，并根据三路信号的可靠程度调整两两交互的权重。',selected:true},
     {id:'tag-mamba',short:'TAG-Mamba',year:'2026',venue:'IEEE Biomedical Circuits and Systems Conference (BioCAS)',badge:'BioCAS',status:'第一作者',type:'inproceedings',title:'TAG-Mamba: A Topology-Aware Graph State Space Model for EEG-Based Emotion Recognition',authors:['Shengqi Zhu','Shuo Zhang','Zhiwei Zhang','Jingna Mao'],image:'assets/tag-mamba.svg',summary:'从脑电电极的空间关系出发，以电极节点度确定序列输入顺序，并将持续同调提取的整体拓扑加入电极特征，使状态空间模型在处理序列时利用电极图的结构信息。',selected:true},
     {id:'umra',short:'UMRA',year:'2026',venue:'IEEE Biomedical Circuits and Systems Conference (BioCAS)',badge:'BioCAS',status:'第一作者',type:'inproceedings',title:'UMRA: An Uncertainty-Aware Modality Routing Agent via Deep Reinforcement Learning for Robust EEG-Facial Emotion Recognition',authors:['Shengqi Zhu','Shuo Zhang','Zhiwei Zhang','Jingna Mao'],image:'assets/umra.svg',summary:'针对脑电与面部视频的可靠程度随样本变化的问题，以两路预测的不确定性和特征一致性为依据，通过深度强化学习为每个样本选择单路识别或双路融合。',selected:true},
     {id:'lightweight',short:'Lightweight MER',year:'2026',venue:'IEEE Biomedical Circuits and Systems Conference (BioCAS)',badge:'BioCAS',status:'第二作者',type:'inproceedings',title:'A Lightweight Multimodal Emotion Recognition Network with Time-Window-Based Voting and Bio-Inspired Decision-Making',authors:['Shuo Zhang','Shengqi Zhu','Zhiwei Zhang','Jingna Mao'],image:'assets/multimodal.svg',summary:'研究轻量化多模态情绪识别网络，结合时间窗投票与生物启发式决策机制。'},
@@ -57,6 +57,7 @@ window.PROFILE = {
     {title:'“三下乡”暑期优秀个人',date:'2021 年暑期',text:'作为团队队长组织开展暑期返乡宣讲工作。'}
   ],
   news:[
+    {date:'2026.12',year:'2026',text:'完成 63 导脑电三教师检索与跨被试评测，更新 Fast-RUA 四果选物和 π0.5 抓放回放。',target:'projects~eeg-vla'},
     {date:'2026.12',year:'2026',text:'第一作者论文 ATSNet 发表于 Expert Systems with Applications（ESWA）。',target:'publications~paper-atsnet'},
     {date:'2026.10',year:'2026',text:'TAG-Mamba、UMRA 和轻量化多模态情绪识别三篇论文入选 IEEE BioCAS 2026 海报交流。',target:'publications'},
     {date:'2026.06',year:'2026',text:'获中国科学院大学 2025–2026 学年“优秀学生干部”称号。',target:'cv~honors'},
