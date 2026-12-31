@@ -46,7 +46,7 @@
     <h1>朱圣琦</h1><p class="subtitle">${esc(P.institution)} · ${P.research.map(esc).join(' / ')}</p>
     <div class="bio"><aside class="profile"><img src="${P.photo}" alt="朱圣琦的个人照片" width="221" height="310"><div class="profile-caption"><p>${esc(P.name)}</p><p>模式识别与智能系统<span class="profile-divider"> · </span>硕士在读</p><p>${esc(P.institution)}</p></div></aside>
     <p>我是<strong>中国科学院自动化研究所模式识别与智能系统专业</strong>的硕士研究生，本科毕业于<strong>中南大学自动化系</strong>。研究方向为<strong>具身智能、多模态学习与脑机接口</strong>。我研究如何根据人看到物体时产生的脑电信号，让机械臂从杂乱的桌面上选出这个物体。</p>
-    <p>在<a href="#projects~eeg-vla"><strong>脑电引导的机械臂选物与抓放</strong></a>项目中，我将 63 导脑电与三种视觉基础模型的表征对齐，通过留一被试测试（LOSO）研究模型对新用户的泛化。我用 <strong>Fast-RUA-4B</strong> 选择目标并调用抓放工具，微调 <strong>π0.5</strong> 动作专家完成水平搬运，再用 MuJoCo 多视角仿真区分遮挡、误选与放置失败。<a href="#projects~eeg-vla">查看实验与回放</a></p>
+    <p>在<a href="#projects~eeg-vla"><strong>面向具身操作的脑电视觉语义解码与机械臂抓放系统</strong></a>项目中，我将 63 导脑电与三种视觉基础模型的表征对齐，通过留一被试测试（LOSO）研究模型对新用户的泛化。我用 <strong>Fast-RUA-4B</strong> 选择目标并调用抓放工具，微调 <strong>π0.5</strong> 动作专家完成水平搬运，再用 MuJoCo 多视角仿真区分遮挡、误选与放置失败。<a href="#projects~eeg-vla">查看实验与回放</a></p>
     <p>我也研究多模态情绪识别，结合脑电、面部视频、语音和外周生理信号，分析不同模态的可靠性与时序信息。</p>
     <p>作为<strong>学生作者</strong>参与多篇情感计算与神经接口相关研究，${publicationSummary}代表性工作如下（完整列表见<a href="#publications">论文页面</a>）：</p>
     <ul class="bio-list">
