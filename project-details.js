@@ -225,8 +225,8 @@
           ['SoftVec','+7.27 [3.33, 11.43]','+8.05 [3.96, 12.27]']
         ],
         figures:[
-          ['assets/projects/eeg-vla-rua-1.png','布局 00 · 选物错误','目标为香蕉。两种基线都选了梨，Fast-RUA 选中香蕉并完成放置。'],
-          ['assets/projects/eeg-vla-rua-2.png','布局 24 · 控制失败','三种方案都选中了香蕉，π0.5 混合方案在 240 步内未完成放置。']
+          ['assets/projects/eeg-vla-rua-1.gif','布局 00 · 选物对比（HardText 动图）','目标为香蕉。两种基线都选了梨，Fast-RUA 选中香蕉并完成放置（143 步，与原实验终帧逐像素一致）。'],
+          ['assets/projects/eeg-vla-rua-2.gif','布局 27 · 选物对比（SoftVec 动图）','目标为梨。两种基线都选了橙子，Fast-RUA 根据校准概率文本选中梨并稳定入篮（独立仿真重放）。']
         ]
       },
       {
